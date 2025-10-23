@@ -1,0 +1,49 @@
+---
+title: "Coding_Exercises"
+author: "Nathan Sloat"
+date: "2025-10-23"
+output: html_document
+---
+
+```{r}
+source("Setup.R")
+```
+```{r}
+data("knz_bison")
+```
+```{r}
+summary(knz_bison)
+```
+
+
+```{r}
+knz_bison <- knz_bison %>%
+  mutate(age = rec_year - animal_yob)
+```
+```{r}
+filter_by_weight <- function(data, weight_threshold) {
+  data %>%
+    filter(animal_weight > weight_threshold)
+}
+
+heavy_bison <- filter_by_weight(knz_bison, 800)
+
+head(heavy_bison)
+```
+```{r}
+ggplot(knz_bison, aes(x = animal_sex, y = animal_weight, fill = animal_sex)) +
+  geom_boxplot(alpha = 0.5) +
+  labs(
+    title = "Bison Weight Distribution by Sex",
+    x = "Sex",
+    y = "Weight (kg)"
+  )
+```
+```{r}
+t_test_result <- t.test(animal_weight ~ animal_sex, data = knz_bison)
+t_test_result
+```
+```{r}
+# Because the p-value is less than .05 there is a statistically significant difference in the weight between male and female bison.
+```
+
